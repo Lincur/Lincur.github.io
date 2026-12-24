@@ -1,0 +1,184 @@
+## Natas Walkthrough: Levels 0 to 4
+
+**Table of contents**
+
+- [Natas 0](#natas-0)
+- [Natas 1](#natas-1)
+- [Natas 2](#natas-2)
+- [Natas 3](#natas-3)
+- [Natas 4](#natas-4)
+
+---
+
+### Natas 0
+
+*Posted: 2026-12-22*
+
+As the great Mario once said- "Here we go!"
+
+<img width="667" height="167" alt="image" src="https://github.com/user-attachments/assets/64278dcd-d93c-4032-9a0c-f3e189037cf4" />
+
+we got an empty page with a message that the password is hidden somewhere here so obviously we're gonna inspect it with ctrl+shift+i
+
+<img width="522" height="272" alt="image" src="https://github.com/user-attachments/assets/7d5db9a6-16aa-4bc9-844e-203426db6d09" />
+
+and we can see a comment with the password for natas 1. ezpz.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a9671f61-909e-4440-9ad3-74ec96fe4479" class="breakout-img" />
+
+---
+
+### Natas 1
+
+*Posted: 2026-12-22*
+
+This time right clicking is disabled, but we used the keyboard shortcut anyway.
+
+<img width="624" height="154" alt="image" src="https://github.com/user-attachments/assets/e5c2cab1-0361-4383-a2c0-d1e0644d2204" />
+
+one ctrl+shift+i later:
+
+<img width="458" height="314" alt="image" src="https://github.com/user-attachments/assets/0858c70f-affc-4596-8426-eb299dfdd576" />
+
+The password is:
+vsDOxoXyq3wckCP1ZmTZ71ngIA606odB
+
+<img alt="image" src="https://github.com/user-attachments/assets/d8ac754f-4c82-42d7-a26d-d3dfc89eb24e" class="breakout-img" />
+
+---
+
+### Natas 2
+
+*Posted: 2026-12-22*
+
+Now the message says there's nothing on this page:
+
+<img width="618" height="137" alt="image" src="https://github.com/user-attachments/assets/4e7085a0-be3d-4e37-9c13-6bc87c0906ae" />
+
+we don't believe it obviously so we inspect again. this time we can see that there's a picture of a single pixel in the page, taken from a url that navigates to a files folder in the website:
+
+<img width="579" height="269" alt="image" src="https://github.com/user-attachments/assets/a22574bf-fa7f-4866-88d3-de0fe931dc1c" />
+
+could be interesting. So we try accessing the files folder by using the pixel's url and removing the specific file from the end:
+http://natas2.natas.labs.overthewire.org/files/
+
+and this way we access the files folder which contains an interesting txt file:
+
+<img width="527" height="267" alt="image" src="https://github.com/user-attachments/assets/35f88445-b587-4edb-87f1-8310f4134260" />
+
+the file contains the following:
+
+<img width="308" height="132" alt="image" src="https://github.com/user-attachments/assets/f03e6d49-433f-45cc-8f34-0ef47bfe6301" />
+
+but we're only interested in one of these users. natas3.
+
+The password is:
+K30JrSRHzjxq3paUQuwozY4MNvmNFyhI
+
+---
+
+### Natas 3
+
+*Posted: 2026-12-22*
+
+once again the same message
+
+<img width="616" height="135" alt="image" src="https://github.com/user-attachments/assets/ba6c83f6-4a92-4263-b557-7062271b6d23" />
+
+once again we inspect and this time we can see a comment
+
+<img width="586" height="272" alt="image" src="https://github.com/user-attachments/assets/9a1c4181-f026-4334-982b-825aa88e5ba1" />
+
+a bit weird but ok....
+after being stuck for a few hours i asked gemini for a clue :( and it kinda revealed the answer- robots.txt
+
+its a "secret" page that tells search engines which pages they shouldn't index suggest as a search result online. I tried accessing this page on our site:
+
+<img width="471" height="139" alt="image" src="https://github.com/user-attachments/assets/dbf96e98-8434-4a78-bc1f-75462b85e636" />
+
+and we can see there's an actual secret page. we'll try accessing it:
+
+<img width="548" height="280" alt="image" src="https://github.com/user-attachments/assets/00f0ee89-7471-49a7-be04-929d7c4e5542" />
+
+and again its a folder with a users file. this time it only contains one entry:
+natas4:JDrPnuZAKyl6MkiqQGFIddrqpvgOASth
+
+the password is:
+JDrPnuZAKyl6MkiqQGFIddrqpvgOASth
+
+---
+
+### Natas 4
+
+*Posted: 2026-12-23*
+
+This time when we enter the site we gett a new message:
+
+<img width="621" height="173" alt="image" src="https://github.com/user-attachments/assets/7ffd07ca-0ee8-4c1d-98fd-023b19b7d756" />
+
+there's a button on the screen, and it never hurts to randomly press buttons so i click it and the message changes
+
+<img width="625" height="196" alt="image" src="https://github.com/user-attachments/assets/3df591d3-6ac8-4d66-8745-5bab9080cb66" />
+
+now the site's url appears instead of the blank space, and the url on the search bar changed to an index.php page.
+Also when inspecting i saw that the button for the refresh page is a link to the index.php page
+
+<img width="586" height="365" alt="image" src="https://github.com/user-attachments/assets/52c3c5d2-9640-4725-9b88-3af3b7b2252f" />
+
+this made me think it had something to do with the network http requests so i opened the network section of the dev tools and looked at the index.php request packet fields and matched them to the changing message
+(taken when the message showed that i came from http://natas4.natas.labs.overthewire.org/index.php)
+
+<img width="783" height="671" alt="image" src="https://github.com/user-attachments/assets/1b946601-96cf-4e28-bd75-ce4bec261182" />
+
+the main suspects were the requestURL and the Referer fields, and I was pretty confident the requestURL field is ok, so I wanted to try changing the Referer.
+
+At first I did it with curl because it was easier by right clicking the request packet and choosing copy -> copy as cURL, and then changing the referer field to the natas5 address as the clue message suggests.
+
+But I wanted to see the result with my own eyes, so I decided it was high time to learn how to use the ZAP Proxy tool that was suggested on the beginning of the challenge.
+
+there's a pop up window so we're gonna say no thanks and press start
+
+<img width="453" height="225" alt="image" src="https://github.com/user-attachments/assets/f587a953-2933-487b-a619-d564b9a02f04" />
+
+Now we have this big ass window and don't know what to do
+
+<img class="breakout-img" alt="image" src="https://github.com/user-attachments/assets/301ec391-c855-4b16-8030-4e346f054990" />
+
+After some messing around and googling I figured out the steps.
+
+we have this bar/tab full of useful buttons near the top, we're gonna use it.
+<img width="347" height="34" alt="image" src="https://github.com/user-attachments/assets/87d574fb-0722-4eda-807d-ddd1def3ab64" />
+
+I wanna open the proxy browser to intercept the packets, so I'm gonna pick this browser icon at the top bar
+<img width="65" height="40" alt="image" src="https://github.com/user-attachments/assets/444d63a1-aae4-4bf4-86bf-2da8f342d0a3" />
+
+It's gonna open microsoft edge or another browser I can pick by pressing the small arrow next to it.
+in the new browser window I'll enter the natas4 website and enter the login details, which will give us the same page from the beginning.
+
+<img class="breakout-img" alt="image" src="https://github.com/user-attachments/assets/19abf19b-a8b2-4e1d-ba80-07c04e086d99" />
+
+Now what we're gonna do is go back to the proxy app and click the green dot on the left of the top bar that will intercept network traffic and allow us to change it as we please
+
+<img width="354" height="47" alt="image" src="https://github.com/user-attachments/assets/c25d94fa-25cc-40d0-a747-a9940776a01b" />
+
+Now we're gonna press the refresh button and capture the intercepted request
+
+<img width="1272" height="599" alt="image" src="https://github.com/user-attachments/assets/6905b374-9e5a-4b37-ba4f-7b3a75617821" />
+
+we can see our target Referer field, and we're gonna change it to the url in the clue:
+
+<img width="1266" height="521" alt="image" src="https://github.com/user-attachments/assets/a766000b-63d1-4d40-af12-4ffdd1a772c1" />
+
+and press the small gray-blue arrow next to the intercept button to send the packet
+<img width="25" height="27" alt="image" src="https://github.com/user-attachments/assets/9491aa3a-cb17-47a6-a961-a3ff98918c9a" />
+
+now we'll be able to see the response from the site:
+
+<img width="1263" height="606" alt="image" src="https://github.com/user-attachments/assets/09ae6c5a-f995-4248-a78a-389578aec90a" />
+
+we're gonna pass it along so our browser will receive it using the same arrow, and if we look at the proxy browser now:
+
+<img width="631" height="176" alt="image" src="https://github.com/user-attachments/assets/56f577ce-f1d4-4ea3-be8e-4f6858576f59" />
+
+the password is:
+e4z2Noy3oqwPJUWzJH0dseN67Cn1sy2M
