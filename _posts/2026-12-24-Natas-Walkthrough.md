@@ -11,6 +11,7 @@
 - [Natas 6](#natas-6)
 - [Natas 7](#natas-7)
 - [Natas 8](#natas-8)
+- [Natas 9](#natas-9)
 ---
 
 ### Natas 0
@@ -217,6 +218,8 @@ good job, the password is:
 
 ### Natas 6
 
+*Posted: 2026-12-26*
+
 we can see a textbox that tells us to input a secret to submit, and a button that links to the source code:
 
 <img width="622" height="200" alt="image" src="https://github.com/user-attachments/assets/a6bcf53b-a4b2-400f-8b49-5bcabd8171b2" />
@@ -240,6 +243,8 @@ B1szg95UcTnrzwnF3i3TzYHlyYh8iBV0
 
 ### Natas 7
 
+*Posted: 2026-12-26*
+
 This time we only get 2 links to the Home and About pages.
 
 <img width="629" height="164" alt="image" src="https://github.com/user-attachments/assets/5cf83c58-ef8e-4b58-b8e4-60d3c5afdc28" />
@@ -261,3 +266,28 @@ The password is:
 ugXL95KQmUAJJj6bMezOlBNDyI9Imwkc
 
 ### Natas 8 
+
+*Posted: 2026-12-26*
+
+Now we get the same "input secret" screen with the source code:
+
+<img width="614" height="190" alt="image" src="https://github.com/user-attachments/assets/8d714764-f95b-4e5a-a9d5-23d64514cc0e" />
+
+but at least the source code is different!
+
+<img width="518" height="252" alt="image" src="https://github.com/user-attachments/assets/8ffa9f23-ede2-488a-a2c3-f15892757b2f" />
+
+this one seems pretty easy, we get the encoded secret and we can see the actions that encoded it- encoding to base64, then reversing the string, and finally converting binary to hex.
+
+I used an online php sandbox at http://onlinephp.io to write the reverse code:
+
+<img width="601" height="645" alt="image" src="https://github.com/user-attachments/assets/be118453-a38a-47fc-a9e9-2f6c68a842db" />
+
+and after trying the resulting secret "oubWYf2kBq":
+
+<img width="627" height="232" alt="image" src="https://github.com/user-attachments/assets/6a1801f5-04d1-4a04-8fd4-b9be9687236c" />
+
+The password is:
+UdxmI27dTaXmnd1rxKQTfws6jihTdcQ9
+
+### Natas 9
