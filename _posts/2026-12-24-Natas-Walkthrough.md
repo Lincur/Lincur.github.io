@@ -182,3 +182,79 @@ we're gonna pass it along so our browser will receive it using the same arrow, a
 
 the password is:
 e4z2Noy3oqwPJUWzJH0dseN67Cn1sy2M
+
+### Natas 5
+
+*Posted: 2026-12-23*
+
+now we get a message
+
+<img width="623" height="141" alt="image" src="https://github.com/user-attachments/assets/ab6f7cd3-3b65-47d5-a6ac-95fa59633b7e" />
+
+when inspecting network traffic we can see that a cookie called "loggedIn" is passed as a header, very insecure!
+
+<img width="631" height="691" alt="image" src="https://github.com/user-attachments/assets/d275c7ac-5974-4c5d-a128-047d993acccb" />
+
+<img width="286" height="26" alt="image" src="https://github.com/user-attachments/assets/cb45b419-2184-4d10-b438-cd8aadcd4364" />
+
+we'll take advantage of that to change the cookie and gain access using the proxy like before, or alternatively, just alter the cookie value through the web developer tools in the application tab:
+
+<img width="849" height="366" alt="image" src="https://github.com/user-attachments/assets/54dddd60-67cc-464a-b785-924fe503a938" />
+
+double click on the value and press 1 to change its value:
+
+<img width="298" height="62" alt="image" src="https://github.com/user-attachments/assets/3a1e35ec-0151-4091-871a-4046356dee86" />
+
+now reload the page:
+
+<img width="618" height="155" alt="image" src="https://github.com/user-attachments/assets/3718b971-d18a-4ace-a4e2-e198646ed40c" />
+
+good job, the password is:
+7mhjtShJAcld2NYbKHEadnhEwRn2P8VT
+
+### Natas 6
+
+we can see a textbox that tells us to input a secret to submit, and a button that links to the source code:
+
+<img width="622" height="200" alt="image" src="https://github.com/user-attachments/assets/a6bcf53b-a4b2-400f-8b49-5bcabd8171b2" />
+
+we can see its a simple PHP code that checks the value we input as a part of a sent post request against its secret variable:
+
+<img width="556" height="194" alt="image" src="https://github.com/user-attachments/assets/66826a6f-6fa4-4aef-93f9-ecfadc67ac1c" />
+
+an interesting thing is that the secret is added to the code from another file, which is added by using include and the file's path. So what will happen if we navigate to that file?
+
+I'll try navigating to the secret's page by adding to the site's url:
+
+<img width="610" height="184" alt="image" src="https://github.com/user-attachments/assets/becb217e-3d5d-4a56-96eb-2bcdfbcb08e9" />
+
+and we found the secret's value! we're gonna put it in the box in the main page and....
+
+<img width="617" height="229" alt="image" src="https://github.com/user-attachments/assets/5c849c0a-f8e7-4a1c-affc-02e751688b0b" />
+
+nicely done. The password is:
+B1szg95UcTnrzwnF3i3TzYHlyYh8iBV0
+
+### Natas 7
+
+This time we only get 2 links to the Home and About pages.
+
+<img width="629" height="164" alt="image" src="https://github.com/user-attachments/assets/5cf83c58-ef8e-4b58-b8e4-60d3c5afdc28" />
+
+when we press them we can see that a text that says "this is the front/about page appears, but if we open the inspect window we can see 2 interesting things:
+
+<img width="531" height="166" alt="image" src="https://github.com/user-attachments/assets/e4c38033-12bc-4c96-b9fc-e8d10c469649" />
+
+first, we get the file path for the natas8 password, and we can see in the url and in the inspect that when we press the links the website passes a variable to the server that tells it where we need to navigate, home or about page.
+
+If we abuse that page variable we could try accessing the file with the password for Natas8:
+http://natas7.natas.labs.overthewire.org/index.php?page=/etc/natas_webpass/natas8
+
+And voila!
+
+<img width="619" height="169" alt="image" src="https://github.com/user-attachments/assets/80d2eb2a-cb01-4273-ac5d-d23eaf791b28" />
+
+The password is:
+ugXL95KQmUAJJj6bMezOlBNDyI9Imwkc
+
+### Natas 8 
