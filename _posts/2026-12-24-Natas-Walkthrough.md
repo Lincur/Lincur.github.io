@@ -13,6 +13,7 @@
 - [Natas 8](#natas-8)
 - [Natas 9](#natas-9)
 - [Natas 10](#natas-10)
+- [Natas 11](#natas-11)
 ---
 
 ### Natas 0
@@ -306,11 +307,11 @@ and if we look at the source code:
 we can see that as long as our input isn't empty, its passed to the server, which then uses a grep command to look up our input in a file called dictionary.txt, we can use that!
 
 we know that the password for natas x is stored in /etc/natas_webpass/natasx so we can try injecting the grep command with something of our own:
-inputting the string "\w /etc/natas_webpass/natas10 #" makes it so that the grep command looks up any letter(the "\w" flag), inside the file that contains the password for natas10(/etc/natas_webpass/natas10).
+inputting the string "\\w /etc/natas_webpass/natas10 #" makes it so that the grep command looks up any letter(the "\\w" flag), inside the file that contains the password for natas10(/etc/natas_webpass/natas10).
 Finally we use a hashtag to comment the following dictionary.txt part.
 
 the new url with our input will look like this(except some character escapes that won't affect the operation):
-natas9.natas.labs.overthewire.org/?needle=-r \w /etc/natas_webpass/natas10 #
+natas9.natas.labs.overthewire.org/?needle=-\\w /etc/natas_webpass/natas10 #
 
 and the result:
 
@@ -320,3 +321,23 @@ ggez. The password is:
 EgjlkzB6E8LJyf2Obt4q7q4ewt5ZWSNv
 
 ### Natas 10
+
+*Posted: 2026-12-26*
+
+they've limited the input now for security!
+
+<img width="618" height="262" alt="image" src="https://github.com/user-attachments/assets/e0a79025-7b8a-435f-910a-d7e67f7e748a" />
+
+let's see the new source code:
+
+<img width="410" height="282" alt="image" src="https://github.com/user-attachments/assets/60f80446-d6ff-4da2-bb58-e62208d373c0" />
+
+okay.... honestly i dont think it affects us lol. Let's try the same input(important to change the path from natas10 to natas11):
+
+<img width="620" height="356" alt="image" src="https://github.com/user-attachments/assets/68b160d6-11d8-4d2a-9ae2-65590d2fc90c" />
+
+looks like the script ran into some error, but that doesn't affect us. we still got the job done.
+The password is:
+VUMQDmuITOEHzhviLE5V0VG9cPMQkyxd
+
+### Natas 11
