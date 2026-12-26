@@ -12,6 +12,7 @@
 - [Natas 7](#natas-7)
 - [Natas 8](#natas-8)
 - [Natas 9](#natas-9)
+- [Natas 10](#natas-10)
 ---
 
 ### Natas 0
@@ -291,3 +292,31 @@ The password is:
 UdxmI27dTaXmnd1rxKQTfws6jihTdcQ9
 
 ### Natas 9
+
+*Posted: 2026-12-26*
+
+this time we got an interesting page, it looks like a page for finding words containing the user's input:
+
+<img width="624" height="230" alt="image" src="https://github.com/user-attachments/assets/2b75deae-991c-42c1-b0e8-7bc2508ec453" />
+
+and if we look at the source code:
+
+<img width="577" height="222" alt="image" src="https://github.com/user-attachments/assets/2538364b-5201-4b4d-b213-0737c5c63eb8" />
+
+we can see that as long as our input isn't empty, its passed to the server, which then uses a grep command to look up our input in a file called dictionary.txt, we can use that!
+
+we know that the password for natas x is stored in /etc/natas_webpass/natasx so we can try injecting the grep command with something of our own:
+inputting the string "\w /etc/natas_webpass/natas10 #" makes it so that the grep command looks up any letter(the "\w" flag), inside the file that contains the password for natas10(/etc/natas_webpass/natas10).
+Finally we use a hashtag to comment the following dictionary.txt part.
+
+the new url with our input will look like this(except some character escapes that won't affect the operation):
+natas9.natas.labs.overthewire.org/?needle=-r \w /etc/natas_webpass/natas10 #
+
+and the result:
+
+<img width="619" height="250" alt="image" src="https://github.com/user-attachments/assets/af228234-84cb-49d0-b80c-3cdff833f928" />
+
+ggez. The password is:
+EgjlkzB6E8LJyf2Obt4q7q4ewt5ZWSNv
+
+### Natas 10
