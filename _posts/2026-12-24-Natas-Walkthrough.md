@@ -7,7 +7,10 @@
 - [Natas 2](#natas-2)
 - [Natas 3](#natas-3)
 - [Natas 4](#natas-4)
-
+- [Natas 5](#natas-5)
+- [Natas 6](#natas-6)
+- [Natas 7](#natas-7)
+- [Natas 8](#natas-8)
 ---
 
 ### Natas 0
